@@ -1,0 +1,1004 @@
+/* Interactive Robot Lab Styles (Dark Theme) */
+:root {
+    --primary: #f97316;
+    --primary-dark: #ea580c;
+    --accent: #fb923c;
+    --yellow: #facc15;
+    --blue: #3b82f6;
+    --text-dark: #f1f5f9;
+    --bg-light: #1e1e1e;
+    --white: #ffffff;
+    --gray-border: #4b5563;
+    --error: #ef4444;
+    --success: #10b981;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: var(--bg-light);
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+.robot-lab-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Header Styles */
+.lab-header {
+    background: rgba(30, 30, 30, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.lab-header h1 {
+    color: var(--text-dark);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info, .guest-info {
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.guest-info a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.save-btn, .load-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.save-btn {
+    background: var(--success);
+    color: var(--white);
+}
+
+.save-btn:hover {
+    background: darken(var(--success), 10%);
+    transform: translateY(-2px);
+}
+
+.load-btn {
+    background: var(--blue);
+    color: var(--white);
+}
+
+.load-btn:hover {
+    background: darken(var(--blue), 10%);
+    transform: translateY(-2px);
+}
+
+/* Main Lab Area */
+.lab-main {
+    display: flex;
+    flex: 1;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Robot Library */
+.robot-library {
+    width: 250px;
+    background: rgba(30, 30, 30, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+}
+
+.robot-library h3 {
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.library-section {
+    margin-bottom: 30px;
+}
+
+.library-section h4 {
+    color: #9ca3af;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.robot-models, .robot-parts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.robot-item, .part-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #2d2d2d;
+    border-radius: 10px;
+    cursor: grab;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.robot-item:hover, .part-item:hover {
+    background: #3d3d3d;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+}
+
+.robot-item:active, .part-item:active {
+    cursor: grabbing;
+}
+
+.robot-preview, .part-preview {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+/* Robot Preview Styles (Adjusted for dark theme visibility) */
+.car-robot {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: var(--white);
+}
+
+.car-robot::before {
+    content: "🚗";
+}
+
+.walker-robot {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: var(--white);
+}
+
+.walker-robot::before {
+    content: "🤖";
+}
+
+.arm-robot {
+    background: linear-gradient(45deg, #a8edea, #fed6e3);
+    color: #333;
+}
+
+.arm-robot::before {
+    content: "🦾";
+}
+
+.led-robot {
+    background: linear-gradient(45deg, #ffeaa7, #fab1a0);
+    color: #333;
+}
+
+.led-robot::before {
+    content: "💡";
+}
+
+/* Part Preview Styles (Adjusted for dark theme) */
+.head-part {
+    background: #ff7675;
+    color: var(--white);
+}
+
+.head-part::before {
+    content: "🗣️";
+}
+
+.body-part {
+    background: #74b9ff;
+    color: var(--white);
+}
+
+.body-part::before {
+    content: "📦";
+}
+
+.arms-part {
+    background: #00b894;
+    color: var(--white);
+}
+
+.arms-part::before {
+    content: "💪";
+}
+
+.wheels-part {
+    background: #fdcb6e;
+    color: #333;
+}
+
+.wheels-part::before {
+    content: "⚙️";
+}
+
+.sensors-part {
+    background: #e17055;
+    color: var(--white);
+}
+
+.sensors-part::before {
+    content: "📡";
+}
+
+/* Workspace */
+.workspace {
+    flex: 1;
+    background: rgba(30, 30, 30, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.workspace-header h3 {
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.clear-btn {
+    padding: 8px 16px;
+    background: var(--error);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+    background: darken(var(--error), 10%);
+    transform: translateY(-2px);
+}
+
+.robot-canvas {
+    flex: 1;
+    background: linear-gradient(45deg, #2d2d2d 25%, transparent 25%), 
+                linear-gradient(-45deg, #2d2d2d 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #2d2d2d 75%), 
+                linear-gradient(-45deg, transparent 75%, #2d2d2d 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    border: 2px dashed var(--gray-border);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.drop-zone {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #999;
+    pointer-events: none;
+}
+
+.drop-zone i {
+    font-size: 48px;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+.drop-zone p {
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+/* Control Panel */
+.control-panel {
+    width: 280px;
+    background: rgba(30, 30, 30, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+}
+
+.control-panel h3 {
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-section {
+    margin-bottom: 25px;
+}
+
+.control-section h4 {
+    color: #9ca3af;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.motion-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.control-btn {
+    padding: 12px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3);
+}
+
+.effects-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.color-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.color-control label {
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+.color-control input[type="color"] {
+    width: 40px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.mission-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mission-btn {
+    padding: 12px;
+    background: linear-gradient(45deg, var(--accent), var(--primary));
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.mission-btn:hover {
+    background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+/* Mission Area */
+.mission-area {
+    background: rgba(30, 30, 30, 0.95);
+    border-radius: 15px;
+    margin: 0 20px 20px 20px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    height: 200px;
+}
+
+.mission-area h3 {
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mission-canvas {
+    height: calc(100% - 50px);
+    background: linear-gradient(45deg, #2d2d2d 25%, transparent 25%), 
+                linear-gradient(-45deg, #2d2d2d 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #2d2d2d 75%), 
+                linear-gradient(-45deg, transparent 75%, #2d2d2d 75%);
+    background-size: 15px 15px;
+    background-position: 0 0, 0 7px, 7px -7px, -7px 0px;
+    border: 2px solid var(--gray-border);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Robot Elements in Canvas */
+.robot-element {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    cursor: move;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    z-index: 10;
+    background: #3d3d3d; /* Default dark bg for elements */
+    color: var(--text-dark);
+}
+
+.robot-element:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.robot-element.active {
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+}
+
+.robot-element.moving {
+    transition: all 0.5s ease;
+}
+
+/* Mission Objects */
+.mission-object {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    background: #4b5563;
+    color: var(--text-dark);
+}
+
+.target-zone {
+    position: absolute;
+    border: 3px dashed var(--success);
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 8px;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1f2937;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    min-width: 400px;
+    max-width: 90vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    color: var(--text-dark);
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.modal-content input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--gray-border);
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    background: #111827;
+    color: var(--text-dark);
+}
+
+.modal-content input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.modal-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.cancel-btn {
+    background: #374151;
+    color: var(--white);
+}
+
+.cancel-btn:hover {
+    background: #4b5563;
+}
+
+/* Projects List */
+.projects-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.project-item {
+    padding: 15px;
+    border: 1px solid var(--gray-border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #111827;
+}
+
+.project-item:hover {
+    border-color: var(--primary);
+    background: #1f2937;
+}
+
+.project-item h4 {
+    margin-bottom: 5px;
+    color: var(--text-dark);
+}
+
+.project-item p {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+/* Animations */
+@keyframes robotMove {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes robotJump {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes robotRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes ledBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.robot-element.led-active {
+    animation: ledBlink 0.5s infinite;
+}
+
+/* Responsive Design - Enhanced for small devices */
+@media (max-width: 1200px) {
+    .lab-main {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .robot-library, .control-panel {
+        width: 100%;
+        max-height: 200px;
+    }
+    
+    .robot-models, .robot-parts {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+    
+    .motion-controls {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+    
+    .mission-controls {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .mission-btn {
+        flex: 1 1 45%;
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .lab-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        padding: 10px;
+    }
+    
+    .header-left, .header-right {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .lab-header h1 {
+        font-size: 20px;
+    }
+    
+    .save-btn, .load-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .lab-main {
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .robot-library, .control-panel {
+        padding: 15px;
+        max-height: 150px;
+    }
+    
+    .library-section h4 {
+        font-size: 14px;
+    }
+    
+    .robot-item, .part-item {
+        padding: 8px;
+        gap: 8px;
+    }
+    
+    .robot-preview, .part-preview {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+    
+    .workspace {
+        padding: 15px;
+    }
+    
+    .workspace-header h3 {
+        font-size: 18px;
+    }
+    
+    .clear-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .robot-canvas {
+        min-height: 200px;
+    }
+    
+    .drop-zone i {
+        font-size: 36px;
+    }
+    
+    .drop-zone p {
+        font-size: 14px;
+    }
+    
+    .control-panel {
+        width: 100%;
+    }
+    
+    .control-section h4 {
+        font-size: 14px;
+    }
+    
+    .control-btn {
+        padding: 8px;
+        font-size: 12px;
+    }
+    
+    .color-control input[type="color"] {
+        width: 30px;
+        height: 25px;
+    }
+    
+    .mission-area {
+        margin: 0 10px 10px 10px;
+        padding: 15px;
+        height: 150px;
+    }
+    
+    .mission-area h3 {
+        font-size: 18px;
+    }
+    
+    .mission-canvas {
+        height: calc(100% - 40px);
+    }
+    
+    .robot-element {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .mission-object {
+        width: 25px;
+        height: 25px;
+        font-size: 14px;
+    }
+    
+    .modal-content {
+        padding: 20px;
+        min-width: 90vw;
+    }
+    
+    .modal-content h3 {
+        font-size: 18px;
+    }
+    
+    .modal-content input[type="text"] {
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    .modal-actions button {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .lab-header {
+        padding: 8px;
+    }
+    
+    .lab-header h1 {
+        font-size: 18px;
+    }
+    
+    .user-info, .guest-info {
+        font-size: 12px;
+    }
+    
+    .back-btn, .save-btn, .load-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .lab-main {
+        padding: 5px;
+        gap: 5px;
+    }
+    
+    .robot-library, .control-panel {
+        padding: 10px;
+        max-height: 120px;
+    }
+    
+    .library-section {
+        margin-bottom: 15px;
+    }
+    
+    .library-section h4 {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+    
+    .robot-models, .robot-parts {
+        gap: 5px;
+    }
+    
+    .robot-item, .part-item {
+        padding: 6px;
+        gap: 5px;
+    }
+    
+    .robot-preview, .part-preview {
+        width: 25px;
+        height: 25px;
+        font-size: 14px;
+    }
+    
+    .workspace-header {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .workspace-header h3 {
+        font-size: 16px;
+    }
+    
+    .clear-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .robot-canvas {
+        min-height: 150px;
+    }
+    
+    .drop-zone i {
+        font-size: 24px;
+    }
+    
+    .drop-zone p {
+        font-size: 12px;
+    }
+    
+    .control-section {
+        margin-bottom: 15px;
+    }
+    
+    .control-section h4 {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+    
+    .motion-controls {
+        grid-template-columns: 1fr;
+    }
+    
+    .control-btn {
+        padding: 6px;
+        font-size: 10px;
+    }
+    
+    .mission-controls {
+        flex-direction: column;
+    }
+    
+    .mission-btn {
+        flex: auto;
+        padding: 8px;
+        font-size: 10px;
+    }
+    
+    .mission-area {
+        padding: 10px;
+        height: 120px;
+    }
+    
+    .mission-area h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+    
+    .mission-canvas {
+        height: calc(100% - 30px);
+    }
+    
+    .robot-element {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .project-item {
+        padding: 10px;
+        font-size: 12px;
+    }
+    
+    .project-item h4 {
+        font-size: 14px;
+    }
+    
+    .project-item p {
+        font-size: 12px;
+    }
+}
